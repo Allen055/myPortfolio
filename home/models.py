@@ -1,6 +1,6 @@
 from django.db import models
+from cloudinary_storage.storage import RawMediaCloudinaryStorage
 
-# Create your models here.
 
 class Home(models.Model):
     full_name = models.CharField(max_length=100)
@@ -15,21 +15,15 @@ class Home(models.Model):
 
     email = models.EmailField()
 
-    phone = models.CharField(
-        max_length=20,
-        blank=True
-    )
-
-    location = models.CharField(
-        max_length=100,
-        blank=True
-    )
+    phone = models.CharField(max_length=20, blank=True)
+    location = models.CharField(max_length=100, blank=True)
 
     github = models.URLField(blank=True)
     linkedin = models.URLField(blank=True)
     twitter = models.URLField(blank=True)
 
     resume = models.FileField(
+        storage=RawMediaCloudinaryStorage(),
         upload_to='resume/',
         blank=True,
         null=True
